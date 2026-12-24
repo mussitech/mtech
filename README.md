@@ -102,6 +102,8 @@ Your browser was opened: sign in there and approve this terminal. If nothing ope
 
 In the browser: sign in, tick the projects, approve with your passkey. Nothing is ticked for you.
 
+The first time, if you use Claude Code or Antigravity, the terminal then asks `Teach your AI agent to use mtech? [Y/n]`. Enter means yes; a no is not asked again (`mtech skill install` does it any time).
+
 On WSL this opens your Windows browser. After 10 seconds the terminal also shows an address and `code (hidden):`. Ignore it and finish in the browser.
 If the browser cannot get back, press Ctrl-C and run `mtech login --no-browser`.
 
@@ -193,6 +195,7 @@ A sign-in that fails leaves your session as it was. With `--only`, the limit is 
 | `mtech artifacts status` | What waits to be sent or taken; changes nothing |
 | `mtech panel` | Open your account page: machines and passkeys |
 | `mtech logout` | End this machine's session |
+| `mtech update` | Bring `mtech` itself to the latest version |
 | `mtech help --all` | Every command |
 
 A page needs its language: `<html lang="en">` in the file, or `--lang en` on the command.
@@ -201,14 +204,22 @@ Using an AI agent (Claude Code or Antigravity)? `mtech skill install` teaches it
 
 ## Update
 
-The same line as the install. It always brings the latest version:
+```
+mtech update
+```
+
+It brings the latest version and says so (`1.26.0 → 1.27.0`). `mtech update --check` only tells. It never uses `sudo`, and it updates an `npm i -g` install only.
+It checks the download's sha256: that catches a damaged file, not a hostile publisher. If you stop it halfway (Ctrl-C), run the install line below again.
+After a command, at most once a day, `mtech` says when a newer version exists; `MTECH_NO_UPDATE_NOTICE=1` turns that off.
+
+If `mtech` says there is no such command, yours is older than `mtech update`: run the install line, which always brings the latest version.
 
 ```
 npm i -g https://github.com/mussitech/mtech/releases/latest/download/mtech.tgz
 mtech --version
 ```
 
-If you use the agent skill, refresh it afterwards with `mtech skill install`. For one version, use `https://github.com/mussitech/mtech/releases/download/vX.Y.Z/mtech.tgz`.
+`mtech update` refreshes the agent skill by itself; after this line, refresh it with `mtech skill install`. For one version, use `https://github.com/mussitech/mtech/releases/download/vX.Y.Z/mtech.tgz`.
 
 ## Uninstall
 
@@ -217,6 +228,7 @@ mtech logout
 npm rm -g @mussitech/mtech
 ```
 
+`mtech logout` also removes the small copies of your photos that page builds keep in `~/.config/mt-art/cache`.
 Your projects stay in `~/.mussi-artifacts`; delete that folder yourself if you no longer need them.
 
 ## Troubleshooting

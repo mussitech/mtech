@@ -113,8 +113,7 @@ If the browser cannot get back, press Ctrl-C and run `mtech login --no-browser`.
 mtech login --no-browser
 ```
 
-Over SSH, plain `mtech login` does the same. Approve it at `accounts.mussi.tech/connect`, not with the "Connect a machine" button on your account page: that button
-still uses the older code (being fixed). The terminal shows 8 letters:
+Over SSH, plain `mtech login` does the same. Approve it at `accounts.mussi.tech/connect` ("Connect a machine" on your account page opens it). The terminal shows 8 letters:
 
 ```
 Asking accounts how to sign in...
@@ -127,8 +126,12 @@ digits (hidden):
 ```
 
 1. On your phone or computer, open `accounts.mussi.tech/connect` and type the letters.
-2. Check the machine shown is yours, tick the projects (the page calls them publishing addresses), approve with your passkey.
+2. Check the machine shown is yours, tick the projects (the page calls them publishing addresses) and press "Allow with passkey".
 3. Type the 8 digits from that screen into the terminal and press Enter. Nothing shows while you type.
+
+**A computer that signed in before (with `mtech` 1.28.0 or newer) types no digits:** step 2 is enough, and the terminal says `Approved: no digits needed.`
+You type them the first time on a computer, and again when accounts no longer knows it (you ran `mtech logout` on it, or on your account page under Machines you pressed
+"Disconnect", or "Forget" under "Connected before", or signed out everywhere), when it signs in from another country or after 180 days unused, and when you give it more than it had.
 
 Your phone has no passkey yet? On a computer where you are signed in, open accounts.mussi.tech, go to Security, press "Add passkey", then "Continue", and choose your phone when
 the browser asks.
